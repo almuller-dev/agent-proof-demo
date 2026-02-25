@@ -1,0 +1,7 @@
+id: ticket_triage
+goal: "Given a short ticket, propose a likely diagnosis and next steps with a rollback plan."
+constraints:
+  max_tool_calls: 4
+expected:
+  must_include:
+    - "Triage"

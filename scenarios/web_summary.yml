@@ -1,0 +1,8 @@
+id: web_summary
+goal: "Fetch a web page and provide a short summary with evidence."
+constraints:
+  max_tool_calls: 4
+  web_only_get: true
+expected:
+  must_include:
+    - "Summary"
