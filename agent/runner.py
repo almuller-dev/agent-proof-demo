@@ -34,6 +34,20 @@ class ToolRegistry:
         raise ValueError(f"Unknown tool: {call.tool}")
 
 
+@dataclass(frozen=True)
+class MockWebFetchTool:
+    def run(self, *, url: str, method: str = "GET", max_bytes: int = 200_000) -> dict[str, Any]:
+        _ = method
+        text = "<html><head><title>Example Domain</title></head><body>Example Domain</body></html>"
+        return {
+            "url": url,
+            "status_code": 200,
+            "headers": {"content-type": "text/html"},
+            "text": text[:max_bytes],
+            "truncated": len(text) > max_bytes,
+        }
+
+
 def new_run_id() -> str:
     return uuid.uuid4().hex
 
@@ -61,7 +75,8 @@ def run_scenario(
     proof = ProofWriter(run_dir / "proof.md")
     result_path = run_dir / "result.json"
 
-    tools = ToolRegistry(web=WebFetchTool(), calc=CalculatorTool(), shell=SafeShellTool())
+    web_tool = MockWebFetchTool() if llm_mode == "mock" else WebFetchTool()
+    tools = ToolRegistry(web=web_tool, calc=CalculatorTool(), shell=SafeShellTool())
 
     citations: list[dict[str, Any]] = []
     steps: list[AgentStep] = []

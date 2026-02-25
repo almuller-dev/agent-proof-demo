@@ -25,4 +25,5 @@ python -m agent.main --scenario scenarios/web_summary.yml --mode openai
 
 ## CI
 - Always: lint + unit tests (mock mode)
+- Always: generate and upload mock `audit.jsonl`, `proof.md`, and `result.json` as workflow artifacts
 - Optional: live scenario run if `OPENAI_API_KEY` is set as a GitHub secret
