@@ -1,3 +1,5 @@
+"""CLI entrypoint for running auditable scenarios in mock or live mode."""
+
 from __future__ import annotations
 
 import argparse
@@ -14,11 +16,13 @@ from .schemas import Scenario, ToolCall
 
 
 def load_scenario(path: str) -> Scenario:
+    """Load and validate a YAML scenario definition from disk."""
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     return Scenario.model_validate(data)
 
 
 def build_mock_for(scenario_id: str) -> MockLLM:
+    """Return a deterministic mock plan for the requested scenario id."""
     if scenario_id == "web_summary":
         plan = MockPlan(
             tool_calls=[
@@ -63,6 +67,7 @@ def build_mock_for(scenario_id: str) -> MockLLM:
 
 
 def main() -> int:
+    """CLI entrypoint for mock or OpenAI-backed scenario execution."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--scenario", required=True, help="Path to scenario YAML")
     ap.add_argument("--out", default="artifacts", help="Artifacts output directory")

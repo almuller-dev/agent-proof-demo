@@ -1,3 +1,5 @@
+"""JSONL audit logger used to persist structured step events per run."""
+
 from __future__ import annotations
 
 import time

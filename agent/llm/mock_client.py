@@ -1,3 +1,5 @@
+"""Deterministic mock LLM planner used for stable CI and offline testing."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

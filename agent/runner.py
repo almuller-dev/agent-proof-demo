@@ -1,3 +1,5 @@
+"""Core execution loop for tool-using agent scenarios and artifact generation."""
+
 from __future__ import annotations
 
 import uuid
@@ -16,11 +18,14 @@ from .tools.web_fetch import WebFetchTool
 
 @dataclass
 class ToolRegistry:
+    """Registry that maps tool calls to concrete tool implementations."""
+
     web: WebFetchTool
     calc: CalculatorTool
     shell: SafeShellTool
 
     def run(self, call: ToolCall, *, policy: Policy) -> dict[str, Any]:
+        """Execute a validated tool call with runtime policy parameters."""
         if call.tool == "web_fetch":
             return self.web.run(
                 url=str(call.args["url"]),
@@ -36,7 +41,10 @@ class ToolRegistry:
 
 @dataclass(frozen=True)
 class MockWebFetchTool:
+    """Offline web tool used in mock mode to keep runs deterministic."""
+
     def run(self, *, url: str, method: str = "GET", max_bytes: int = 200_000) -> dict[str, Any]:
+        """Return canned HTML output for deterministic proof generation."""
         _ = method
         text = "<html><head><title>Example Domain</title></head><body>Example Domain</body></html>"
         return {
@@ -49,10 +57,12 @@ class MockWebFetchTool:
 
 
 def new_run_id() -> str:
+    """Create a unique run identifier for artifact directory naming."""
     return uuid.uuid4().hex
 
 
 def _scenario_policy(base: Policy, scenario: Scenario) -> Policy:
+    """Derive runtime policy overrides from scenario constraints."""
     max_calls = int(scenario.constraints.get("max_tool_calls", base.max_tool_calls))
     return replace(base, max_tool_calls=max_calls)
 
@@ -65,6 +75,7 @@ def run_scenario(
     out_dir: Path,
     policy: Policy,
 ) -> AgentResult:
+    """Run one scenario loop and emit audit, proof, and structured result artifacts."""
     run_id = new_run_id()
     run_dir = out_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)

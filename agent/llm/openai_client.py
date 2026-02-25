@@ -1,3 +1,5 @@
+"""OpenAI-backed decision client for tool planning and final answer generation."""
+
 from __future__ import annotations
 
 import json

@@ -1,3 +1,5 @@
+"""HTTP fetch tool for bounded, auditable web content retrieval."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,3 +1,5 @@
+"""Safe expression evaluator used for deterministic arithmetic tool calls."""
+
 from __future__ import annotations
 
 import ast

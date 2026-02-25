@@ -1,3 +1,5 @@
+"""Proof report writer that renders scenario evidence and final outputs."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

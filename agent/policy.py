@@ -1,3 +1,5 @@
+"""Tool-call policy guards for method, domain, shell, and budget constraints."""
+
 from __future__ import annotations
 
 import re
