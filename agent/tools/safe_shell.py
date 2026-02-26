@@ -1,4 +1,9 @@
-"""Allowlisted shell execution helper with bounded output and timeouts."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/tools/safe_shell.py
+#########################################
+"""
 
 from __future__ import annotations
 

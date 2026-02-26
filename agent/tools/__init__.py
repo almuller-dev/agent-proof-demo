@@ -1,1 +1,6 @@
-"""Tool implementations available to the agent runtime."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/tools/__init__.py
+#########################################
+"""

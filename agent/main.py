@@ -1,4 +1,9 @@
-"""CLI entrypoint for running auditable scenarios in mock or live mode."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/main.py
+#########################################
+"""
 
 from __future__ import annotations
 

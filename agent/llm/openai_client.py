@@ -1,4 +1,9 @@
-"""OpenAI-backed decision client for tool planning and final answer generation."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/llm/openai_client.py
+#########################################
+"""
 
 from __future__ import annotations
 

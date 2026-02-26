@@ -1,4 +1,9 @@
-"""HTTP fetch tool for bounded, auditable web content retrieval."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/tools/web_fetch.py
+#########################################
+"""
 
 from __future__ import annotations
 

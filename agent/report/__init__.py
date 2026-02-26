@@ -1,1 +1,6 @@
-"""Reporting helpers for audit trails and human-readable proof artifacts."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/report/__init__.py
+#########################################
+"""

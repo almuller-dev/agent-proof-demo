@@ -1,1 +1,6 @@
-"""LLM client implementations for deterministic mock and optional OpenAI modes."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/llm/__init__.py
+#########################################
+"""

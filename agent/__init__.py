@@ -1,1 +1,6 @@
-"""Agent Proof Demo package for auditable tool-using agent workflows."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/__init__.py
+#########################################
+"""

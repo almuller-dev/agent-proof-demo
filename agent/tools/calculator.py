@@ -1,4 +1,9 @@
-"""Safe expression evaluator used for deterministic arithmetic tool calls."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/tools/calculator.py
+#########################################
+"""
 
 from __future__ import annotations
 

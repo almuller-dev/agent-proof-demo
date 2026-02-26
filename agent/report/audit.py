@@ -1,4 +1,9 @@
-"""JSONL audit logger used to persist structured step events per run."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/report/audit.py
+#########################################
+"""
 
 from __future__ import annotations
 

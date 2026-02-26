@@ -1,4 +1,9 @@
-"""Deterministic mock LLM planner used for stable CI and offline testing."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/llm/mock_client.py
+#########################################
+"""
 
 from __future__ import annotations
 

@@ -1,4 +1,9 @@
-"""Core execution loop for tool-using agent scenarios and artifact generation."""
+"""
+#########################################
+##      created by: Al Muller
+##       filename: agent/runner.py
+#########################################
+"""
 
 from __future__ import annotations
 
